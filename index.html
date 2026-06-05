@@ -598,13 +598,13 @@
     const heroTimeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
     heroTimeline
-      .to({}, { duration: 2 })
       .to('#navbar', {
         opacity: 1,
         y: 0,
-        duration: 1.5,
+        duration: 1.2,
         ease: 'power2.out',
       })
+      .to({}, { duration: 2 }, '+=0.3')
       .to('#heroTitleEn', {
         opacity: 1,
         duration: 1.5,
