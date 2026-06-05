@@ -672,6 +672,130 @@
       resizeCanvas();
       createParticles();
     });
+
+    // === GSAP INITIALIZATION ===
+    gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+    // === HERO REVEAL TIMELINE ===
+    const heroTimeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+    heroTimeline
+      .to({}, { duration: 2 })
+      .to('#navbar', {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+      }, '+=0')
+      .to('#heroTitleEn', {
+        opacity: 1,
+        duration: 1,
+        ease: 'power3.out',
+      }, '-=0.3')
+      .to('#heroTitleZh', {
+        opacity: 1,
+        duration: 0.8,
+      }, '-=0.5')
+      .to('#heroSubtitle', {
+        opacity: 1,
+        duration: 0.8,
+      }, '-=0.4')
+      .to('#heroCta', {
+        opacity: 1,
+        duration: 0.6,
+      }, '-=0.5')
+      .to('#scrollIndicator', {
+        opacity: 1,
+        duration: 0.6,
+      }, '-=0.3');
+
+    // Skip reveal on first scroll
+    let revealSkipped = false;
+    const skipReveal = () => {
+      if (!revealSkipped) {
+        revealSkipped = true;
+        heroTimeline.progress(1);
+      }
+    };
+    window.addEventListener('wheel', skipReveal, { once: false, passive: true });
+    window.addEventListener('touchmove', skipReveal, { once: false, passive: true });
+
+    // === MOUSE PARALLAX ===
+    const parallaxContainer = document.getElementById('parallaxContainer');
+    const layerAstronaut = document.getElementById('layerAstronaut');
+    const layerStation = document.getElementById('layerStation');
+    const layerDeep = document.getElementById('layerDeep');
+
+    if (parallaxContainer && window.innerWidth > 768) {
+      parallaxContainer.addEventListener('mousemove', (e) => {
+        const { clientX, clientY } = e;
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        const moveX = (clientX - centerX) / centerX;
+        const moveY = (clientY - centerY) / centerY;
+
+        if (layerAstronaut) {
+          gsap.to(layerAstronaut, {
+            x: moveX * 25,
+            y: moveY * 25,
+            duration: 0.8,
+            ease: 'power2.out',
+          });
+        }
+
+        if (layerStation) {
+          gsap.to(layerStation, {
+            x: moveX * 12,
+            y: moveY * 12,
+            duration: 0.8,
+            ease: 'power2.out',
+          });
+        }
+
+        if (layerDeep) {
+          gsap.to(layerDeep, {
+            x: moveX * 5,
+            y: moveY * 5,
+            duration: 1,
+            ease: 'power2.out',
+          });
+        }
+      });
+    }
+
+    // === SCROLL REVEAL (SECTIONS) ===
+    const revealSections = document.querySelectorAll('.reveal-section');
+
+    revealSections.forEach((section) => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top 85%',
+        end: 'bottom 15%',
+        onEnter: () => {
+          gsap.to(section, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power2.out',
+          });
+        },
+        toggleActions: 'play none none none',
+      });
+    });
+
+    // === DEEP SPACE SCROLL PARALLAX ===
+    ScrollTrigger.create({
+      trigger: 'body',
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => {
+        const scrollProgress = self.progress;
+        gsap.to(canvas, {
+          y: scrollProgress * -30,
+          duration: 0.5,
+          ease: 'none',
+        });
+      },
+    });
   </script>
 </body>
 </html>
