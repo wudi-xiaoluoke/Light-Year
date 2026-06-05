@@ -151,7 +151,44 @@
   <!-- Noise overlay -->
   <div class="noise-overlay"></div>
 
-  <!-- NAV PLACEHOLDER -->
+  <!-- ==================== NAVIGATION ==================== -->
+<nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500" style="opacity:0;transform:translateY(-10px);">
+  <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="text-lg font-light tracking-[0.2em] text-white hover:text-neon-cyan transition-colors duration-300">
+      十万光年
+    </a>
+
+    <!-- Desktop Menu -->
+    <div class="hidden md:flex items-center space-x-10">
+      <a href="#intro" class="text-sm font-light text-gray-300 hover:text-neon-cyan transition-colors duration-300 tracking-wider">产品</a>
+      <a href="#features" class="text-sm font-light text-gray-300 hover:text-neon-cyan transition-colors duration-300 tracking-wider">功能</a>
+      <a href="#showcase" class="text-sm font-light text-gray-300 hover:text-neon-cyan transition-colors duration-300 tracking-wider">展示</a>
+      <a href="#about" class="text-sm font-light text-gray-300 hover:text-neon-cyan transition-colors duration-300 tracking-wider">关于</a>
+    </div>
+
+    <!-- Desktop CTA -->
+    <a href="#intro" class="hidden md:inline-block px-6 py-2 border border-neon-cyan/30 text-neon-cyan text-sm font-light tracking-wider hover:bg-neon-cyan/10 hover:border-neon-cyan/60 transition-all duration-300">
+      开始创作
+    </a>
+
+    <!-- Mobile menu button -->
+    <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2 focus:outline-none group">
+      <span class="block w-6 h-[1px] bg-gray-300 group-hover:bg-neon-cyan transition-colors"></span>
+      <span class="block w-6 h-[1px] bg-gray-300 group-hover:bg-neon-cyan transition-colors"></span>
+      <span class="block w-4 h-[1px] bg-gray-300 group-hover:bg-neon-cyan transition-colors ml-auto"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileMenu" class="fixed inset-0 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center space-y-8 opacity-0 pointer-events-none transition-opacity duration-500 z-40">
+    <a href="#intro" class="text-2xl font-light text-gray-300 hover:text-neon-cyan transition-colors tracking-widest mobile-link">产品</a>
+    <a href="#features" class="text-2xl font-light text-gray-300 hover:text-neon-cyan transition-colors tracking-widest mobile-link">功能</a>
+    <a href="#showcase" class="text-2xl font-light text-gray-300 hover:text-neon-cyan transition-colors tracking-widest mobile-link">展示</a>
+    <a href="#about" class="text-2xl font-light text-gray-300 hover:text-neon-cyan transition-colors tracking-widest mobile-link">关于</a>
+    <a href="#intro" class="mt-6 px-8 py-3 border border-neon-cyan/40 text-neon-cyan text-lg font-light tracking-widest mobile-link">开始创作</a>
+  </div>
+</nav>
   <!-- HERO PLACEHOLDER -->
   <!-- INTRO PLACEHOLDER -->
   <!-- FEATURES PLACEHOLDER -->
@@ -164,7 +201,57 @@
   <canvas id="particleCanvas" style="position:fixed;top:0;left:0;z-index:0;pointer-events:none;"></canvas>
 
   <script>
-    // JS will be added in subsequent tasks
+    // === NAVIGATION ===
+    const navbar = document.getElementById('navbar');
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    let isMenuOpen = false;
+    let lastScrollY = 0;
+
+    // Mobile menu toggle
+    menuBtn.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+      }
+    });
+
+    // Close menu on link click
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        isMenuOpen = false;
+        mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Nav scroll behavior: hide on scroll down, show on scroll up, add background
+    window.addEventListener('scroll', () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > 100) {
+        navbar.style.background = 'rgba(0, 0, 0, 0.85)';
+        navbar.style.backdropFilter = 'blur(12px)';
+        navbar.style.borderBottom = '1px solid rgba(0, 240, 255, 0.1)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+        navbar.style.borderBottom = 'none';
+      }
+
+      if (currentScrollY > lastScrollY && currentScrollY > 300) {
+        gsap.to(navbar, { y: -80, duration: 0.4, ease: 'power2.in' });
+      } else {
+        gsap.to(navbar, { y: 0, duration: 0.4, ease: 'power2.out' });
+      }
+
+      lastScrollY = currentScrollY;
+    });
   </script>
 </body>
 </html>
