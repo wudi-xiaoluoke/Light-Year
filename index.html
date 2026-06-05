@@ -573,6 +573,7 @@
         if (heroVideoBg) heroVideoBg.classList.remove('hidden');
 
         if (heroVideo) {
+          heroVideo.playbackRate = 0.9;
           heroVideo.play().catch(() => {
             if (heroVideoBg) heroVideoBg.classList.add('hidden');
             if (heroImgBg) heroImgBg.classList.remove('hidden');
@@ -601,29 +602,34 @@
       .to('#navbar', {
         opacity: 1,
         y: 0,
-        duration: 0.8,
-      }, '+=0')
+        duration: 1.5,
+        ease: 'power2.out',
+      })
       .to('#heroTitleEn', {
         opacity: 1,
-        duration: 1,
+        duration: 1.5,
         ease: 'power3.out',
-      }, '-=0.3')
+      }, '+=0.5')
       .to('#heroTitleZh', {
         opacity: 1,
-        duration: 0.8,
-      }, '-=0.5')
+        duration: 1.2,
+        ease: 'power2.out',
+      }, '+=0.5')
       .to('#heroSubtitle', {
         opacity: 1,
-        duration: 0.8,
-      }, '-=0.4')
+        duration: 1.2,
+        ease: 'power2.out',
+      }, '+=0.6')
       .to('#heroCta', {
         opacity: 1,
-        duration: 0.6,
-      }, '-=0.5')
+        duration: 1,
+        ease: 'power2.out',
+      }, '+=0.6')
       .to('#scrollIndicator', {
         opacity: 1,
-        duration: 0.6,
-      }, '-=0.3');
+        duration: 1,
+        ease: 'power2.out',
+      }, '+=0.6');
 
     // Skip reveal on first scroll
     let revealSkipped = false;
