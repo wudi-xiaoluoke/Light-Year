@@ -189,7 +189,105 @@
     <a href="#intro" class="mt-6 px-8 py-3 border border-neon-cyan/40 text-neon-cyan text-lg font-light tracking-widest mobile-link">开始创作</a>
   </div>
 </nav>
-  <!-- HERO PLACEHOLDER -->
+  <!-- ==================== HERO ==================== -->
+<section id="hero" class="relative w-full h-screen overflow-hidden">
+
+  <!-- Video Background (Desktop) -->
+  <div id="heroVideoBg" class="absolute inset-0 hidden md:block">
+    <video id="heroVideo" autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover opacity-40"
+      poster="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920&q=80">
+      <source src="https://videos.pexels.com/video-files/3130284/3130284-hd_1920_1080_30fps.mp4" type="video/mp4">
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black"></div>
+  </div>
+
+  <!-- Static Image Background (Mobile) -->
+  <div id="heroImgBg" class="absolute inset-0 md:hidden"
+    style="background: url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200&q=80') center/cover no-repeat; opacity: 0.5;">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black"></div>
+  </div>
+
+  <!-- Parallax Layers Container -->
+  <div id="parallaxContainer" class="absolute inset-0 flex items-center justify-center overflow-hidden">
+    <!-- Deep Star Layer (far) -->
+    <div id="layerDeep" class="absolute w-full h-full flex items-center justify-center" style="will-change:transform;">
+      <div class="absolute top-[20%] right-[25%] w-16 h-16 rounded-full"
+        style="background:radial-gradient(circle, rgba(255,215,0,1) 0%, rgba(255,200,100,0.6) 20%, rgba(255,150,50,0.2) 40%, transparent 70%); box-shadow: 0 0 60px rgba(255,215,0,0.8), 0 0 120px rgba(255,200,100,0.4);"></div>
+      <div class="absolute top-[20%] right-[25%]"
+        style="width:200px;height:200px;background:radial-gradient(circle, rgba(255,215,0,0.15) 0%, transparent 70%);transform:translate(-50%,-50%);"></div>
+    </div>
+
+    <!-- Space Station Layer (mid) -->
+    <div id="layerStation" class="absolute w-full h-full flex items-center justify-center" style="will-change:transform;">
+      <div class="absolute top-[30%] right-[15%] opacity-30">
+        <div style="width:120px;height:40px;background:rgba(160,180,200,0.3);border-radius:4px;position:relative;">
+          <div style="position:absolute;top:-20px;left:30px;width:60px;height:20px;background:rgba(160,180,200,0.2);border-radius:2px;"></div>
+          <div style="position:absolute;bottom:-30px;left:10px;width:8px;height:30px;background:rgba(160,180,200,0.15);"></div>
+          <div style="position:absolute;bottom:-30px;right:20px;width:8px;height:30px;background:rgba(160,180,200,0.15);"></div>
+          <div style="position:absolute;top:50%;left:-15px;width:15px;height:3px;background:rgba(0,240,255,0.2);"></div>
+          <div style="position:absolute;top:50%;right:-15px;width:10px;height:2px;background:rgba(0,240,255,0.15);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Astronaut Layer (near) -->
+    <div id="layerAstronaut" class="absolute w-full h-full flex items-center justify-center" style="will-change:transform;">
+      <div class="absolute top-[50%] left-[15%] -translate-y-1/2 opacity-40" style="width:180px;height:240px;">
+        <svg viewBox="0 0 180 240" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 0 20px rgba(0,240,255,0.3));">
+          <ellipse cx="90" cy="55" rx="38" ry="40" fill="none" stroke="rgba(200,220,240,0.4)" stroke-width="1.5"/>
+          <ellipse cx="90" cy="58" rx="26" ry="22" fill="rgba(0,240,255,0.08)" stroke="rgba(0,240,255,0.3)" stroke-width="1"/>
+          <rect x="55" y="80" width="70" height="90" rx="8" fill="rgba(180,200,220,0.1)" stroke="rgba(180,200,220,0.2)" stroke-width="1"/>
+          <rect x="60" y="85" width="60" height="70" rx="4" fill="none" stroke="rgba(200,220,240,0.2)" stroke-width="1"/>
+          <path d="M60 95 Q40 110 35 130" stroke="rgba(200,220,240,0.2)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M120 95 Q150 100 165 115" stroke="rgba(200,220,240,0.2)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M70 155 Q60 180 55 200" stroke="rgba(200,220,240,0.2)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M110 155 Q120 180 125 200" stroke="rgba(200,220,240,0.2)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="relative z-10 h-full flex items-center">
+    <div class="max-w-7xl mx-auto px-6 w-full">
+      <div class="md:w-[60%] md:ml-auto md:text-right">
+
+        <!-- English Title -->
+        <h1 id="heroTitleEn" class="text-4xl md:text-7xl font-thin tracking-[0.15em] text-white mb-4"
+          style="opacity:0; text-shadow: 0 0 30px rgba(255,255,255,0.2);">
+          <span class="text-neon-cyan text-glow">100,000</span> LY
+        </h1>
+
+        <!-- Chinese Title -->
+        <h2 id="heroTitleZh" class="text-2xl md:text-4xl font-light tracking-[0.3em] text-white/90 mb-6"
+          style="opacity:0;">
+          十万光年
+        </h2>
+
+        <!-- Subtitle -->
+        <p id="heroSubtitle" class="text-sm md:text-base font-light tracking-[0.1em] text-gray-400 mb-10"
+          style="opacity:0;">
+          在十万光年之外，创造属于你的宇宙
+        </p>
+
+        <!-- CTA -->
+        <a id="heroCta" href="#intro" class="btn-cta" style="opacity:0;">
+          ✨ 开始创作
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div id="scrollIndicator" class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+    style="opacity:0;">
+    <span class="text-xs font-light tracking-[0.2em] text-gray-500">SCROLL</span>
+    <div class="w-[1px] h-8 bg-gradient-to-b from-neon-cyan/40 to-transparent animate-bounce"></div>
+  </div>
+
+  <!-- Bottom gradient fade to next section -->
+  <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black to-transparent pointer-events-none"></div>
+</section>
   <!-- INTRO PLACEHOLDER -->
   <!-- FEATURES PLACEHOLDER -->
   <!-- SHOWCASE PLACEHOLDER -->
@@ -252,6 +350,33 @@
 
       lastScrollY = currentScrollY;
     });
+
+    // === VIDEO FALLBACK ===
+    const heroVideo = document.getElementById('heroVideo');
+    const heroVideoBg = document.getElementById('heroVideoBg');
+    const heroImgBg = document.getElementById('heroImgBg');
+
+    function handleMediaFallback() {
+      const isMobile = window.innerWidth < 768;
+
+      if (isMobile) {
+        if (heroVideoBg) heroVideoBg.classList.add('hidden');
+        if (heroImgBg) heroImgBg.classList.remove('hidden');
+      } else {
+        if (heroImgBg) heroImgBg.classList.add('hidden');
+        if (heroVideoBg) heroVideoBg.classList.remove('hidden');
+
+        if (heroVideo) {
+          heroVideo.play().catch(() => {
+            if (heroVideoBg) heroVideoBg.classList.add('hidden');
+            if (heroImgBg) heroImgBg.classList.remove('hidden');
+          });
+        }
+      }
+    }
+
+    handleMediaFallback();
+    window.addEventListener('resize', handleMediaFallback);
   </script>
 </body>
 </html>
