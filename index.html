@@ -143,6 +143,34 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+
+    /* === Mobile Tweaks === */
+    @media (max-width: 767px) {
+      .section-title {
+        font-size: 1.5rem;
+        letter-spacing: 0.1em;
+      }
+
+      #heroTitleEn {
+        font-size: 2rem !important;
+      }
+
+      #heroTitleZh {
+        font-size: 1.25rem !important;
+      }
+
+      .text-glow {
+        animation: pulse-glow-mobile 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse-glow-mobile {
+        0%, 100% { text-shadow: 0 0 8px rgba(0,240,255,0.3); }
+        50% { text-shadow: 0 0 15px rgba(0,240,255,0.4); }
+      }
+
+      #layerAstronaut { transform: scale(0.7); }
+      #layerStation { transform: scale(0.6); }
+    }
   </style>
 </head>
 <body>
