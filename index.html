@@ -598,38 +598,38 @@
     const heroTimeline = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
     heroTimeline
-      .to({}, { duration: 1.5 })
+      .to({}, { duration: 2 })
       .to('#heroTitleZh', {
         opacity: 1,
         duration: 1.2,
         ease: 'power2.out',
-      }, '+=0.5')
+      }, '+=1')
       .to('#heroTitleEn', {
         opacity: 1,
         duration: 1.5,
         ease: 'power3.out',
-      }, '+=0.5')
+      }, '+=1')
       .to('#heroSubtitle', {
         opacity: 1,
         duration: 1.2,
         ease: 'power2.out',
-      }, '+=0.6')
+      }, '+=1')
       .to('#heroCta', {
         opacity: 1,
         duration: 1,
         ease: 'power2.out',
-      }, '+=0.6')
+      }, '+=1')
       .to('#navbar', {
         opacity: 1,
         y: 0,
         duration: 1.2,
         ease: 'power2.out',
-      }, '+=0.6')
+      }, '+=1')
       .to('#scrollIndicator', {
         opacity: 1,
         duration: 1,
         ease: 'power2.out',
-      }, '+=0.6');
+      }, '+=1');
 
     // Skip reveal on first scroll
     let revealSkipped = false;
